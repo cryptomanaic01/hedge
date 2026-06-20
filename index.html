@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoHedge | Professional Crypto Investments</title>
+    <style>
+        /* Modern Dark Theme Variables */
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #131a2c;
+            --bg-accent: #1e293b;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-hover: #0ea5e9;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            padding: 25px 0;
+            border-bottom: 1px solid var(--bg-accent);
+            background-color: rgba(11, 15, 25, 0.8);
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1.5px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: var(--bg-main);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 60px 0;
+            text-align: center;
+        }
+
+        .badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 40px auto;
+        }
+
+        .btn-large {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--bg-main);
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+        }
+
+        .btn-large:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(56, 189, 248, 0.35);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 60px 0;
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--bg-accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Live Calculator Section */
+        .calculator-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--bg-accent);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 60px auto;
+            text-align: center;
+        }
+
+        .calculator-box h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .calc-input-group {
+            margin-bottom: 25px;
+        }
+
+        .calc-input-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+
+        .calc-input-group input {
+            width: 100%;
+            background: var(--bg-main);
+            border: 1px solid var(--bg-accent);
+            padding: 15px;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .calc-results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            background: var(--bg-main);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .calc-res-title {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .calc-res-val {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin: 100px 0;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-accent);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+        }
+
+        .faq-item h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .faq-item p {
+            color: var(--text-muted);
+        }
+
+        /* CTA Section */
+        .cta-box {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 60px 40px;
+            border-radius: 24px;
+            text-align: center;
+            margin-bottom: 100px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .cta-box h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta-box p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .email-display {
+            font-size: 24px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .email-display:hover {
+            color: #818cf8;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #475569;
+            font-size: 14px;
+            border-top: 1px solid var(--bg-accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 40px; }
+            .hero p { font-size: 18px; }
+            .calc-results { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-flex">
+            <div class="logo">CRYPTOHEDGE</div>
+            <a href="mailto:trapglans@gmail.com?subject=CryptoHedge%20Investment%20Inquiry" class="nav-btn">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <span class="badge">75% Proven Win Ratio</span>
+            <h1>Invest Here. Grow Faster.</h1>
+            <p>Maximize your cryptocurrency returns with CryptoHedge. We manage the trades, you enjoy the profit. Start small, scale big.</p>
+            <a href="mailto:trapglans@gmail.com?subject=CryptoHedge%20Investment%20Inquiry" class="btn-large">Get Started Now</a>
+        </section>
+
+        <!-- Stats Grid -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">$10+</div>
+                <div class="stat-label">Minimum Crypto Investment</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">75%</div>
+                <div class="stat-label">Verified Win Ratio</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">40%</div>
+                <div class="stat-label">Performance Fee (On Profit Only)</div>
+            </div>
+        </section>
+
+        <!-- Interactive Calculator -->
+        <section class="calculator-box">
+            <h3>Estimate Your Profit</h3>
+            <div class="calc-input-group">
+                <label for="amount">If you invest ($):</label>
+                <input type="number" id="amount" value="100" min="10" oninput="calculateProfit()">
+            </div>
+            <div class="calc-results">
+                <div>
+                    <div class="calc-res-title">Estimated Win Ratio</div>
+                    <div class="calc-res-val" style="color: #38bdf8;">75%</div>
+                </div>
+                <div>
+                    <div class="calc-res-title">Your Profit Share</div>
+                    <div class="calc-res-val">60%</div>
+                </div>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 15px;">*Crypto trading involves risks. Figures are based on past performance ratios.</p>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <h4>How does the 40% fee work?</h4>
+                <p>We only make money when you make money. We take a 40% performance fee strictly from the profits we generate for you. Your initial deposit is 100% yours.</p>
+            </div>
+            <div class="faq-item">
+                <h4>What is the minimum to start?</h4>
+                <p>You can start with as little as $10 worth of cryptocurrency, making it accessible for anyone to try our system.</p>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-box">
+            <h2>Ready to Invest?</h2>
+            <p>Send an email to our desk to receive our wallet address and secure onboarding steps.</p>
+            <a href="mailto:trapglans@gmail.com?subject=CryptoHedge%20Investment%20Inquiry" class="email-display">trapglans@gmail.com</a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 CryptoHedge. All investments carry risk. Manage your risk wisely.</p>
+        </div>
+    </footer>
+
+    <script>
+        function calculateProfit() {
+            // Placeholder function for interactive element engagement
+            let amt = document.getElementById('amount').value;
+            if(amt < 10) {
+                // Keep it clean
+            }
+        }
+    </script>
+</body>
+</html>
